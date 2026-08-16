@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup & Restore Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <h1>Backup &amp; Restore Management</h1>
+    </header>
+
+    {% if flash_message %}
+    <div class="flash {{ flash_kind }}">{{ flash_message }}</div>
+    {% endif %}
+
+    <main class="dashboard">
+      <section class="action-row" aria-label="Primary actions">
+        <button class="action-button primary" id="backup-trigger" type="button">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16.5a4.5 4.5 0 1 1 0-9 5.5 5.5 0 0 1 10.57 1.5A3.5 3.5 0 1 1 17 16.5H7Z"/>
+              <path d="M12 8v8"/>
+              <path d="m9.5 10.5 2.5-2.5 2.5 2.5"/>
+            </svg>
+          </span>
+          <span>BACKUP</span>
+        </button>
+
+        <a class="action-button secondary" href="{{ url_for('files_page') }}">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16.5a4.5 4.5 0 1 1 0-9 5.5 5.5 0 0 1 10.57 1.5A3.5 3.5 0 1 1 17 16.5H7Z"/>
+              <path d="M12 16V8"/>
+              <path d="m9.5 13.5 2.5 2.5 2.5-2.5"/>
+            </svg>
+          </span>
+          <span>RESTORE</span>
+        </a>
+      </section>
+
+      <section class="stats-grid" aria-label="Backup statistics">
+        {% for item in stats %}
+        <article class="stat-card card">
+          <span class="stat-label">{{ item.label }}</span>
+          <strong class="stat-value">{{ item.value }}</strong>
+        </article>
+        {% endfor %}
+      </section>
+
+      <a class="quick-action dashboard-card" href="{{ url_for('activity_page') }}">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </span>
+        <span>ACTIVITY HISTORY</span>
+      </a>
+
+      <section class="card upload-panel hidden" id="backup-panel">
+        <form class="backup-form" method="post" action="{{ url_for('upload_backup') }}" enctype="multipart/form-data">
+          <label class="upload-label" for="backup_file">Backup File</label>
+          <input id="backup_file" name="backup_file" type="file" required>
+          <button class="primary-button" type="submit">BACKUP TO CLOUD</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

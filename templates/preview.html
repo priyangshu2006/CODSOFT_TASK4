@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ file.filename }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell page-shell-compact">
+    <header class="topbar topbar-page">
+      <div class="page-title-wrap">
+        <a class="nav-link" href="{{ url_for('files_page') }}">Files</a>
+        <h1>{{ file.filename }}</h1>
+      </div>
+    </header>
+
+    <main class="page-panel card preview-panel">
+      {% if lower_name.endswith('.png') or lower_name.endswith('.jpg') or lower_name.endswith('.jpeg') or lower_name.endswith('.gif') or lower_name.endswith('.webp') or lower_name.endswith('.bmp') %}
+        <img class="preview-image" src="{{ preview_url }}" alt="{{ file.filename }}">
+      {% elif lower_name.endswith('.pdf') %}
+        <iframe class="preview-frame" src="{{ preview_url }}" title="{{ file.filename }}"></iframe>
+      {% elif lower_name.endswith('.txt') or lower_name.endswith('.md') or lower_name.endswith('.csv') or lower_name.endswith('.log') %}
+        <pre class="preview-text">{{ preview_text }}</pre>
+      {% else %}
+        <div class="preview-details">
+          <p><strong>File Name:</strong> {{ file.filename }}</p>
+          <p><strong>File Size:</strong> {{ file.size }}</p>
+          <p><strong>Last Modified:</strong> {{ file.last_modified }}</p>
+          <p><strong>Status:</strong> {{ file.status }}</p>
+          <p>Preview is unavailable for this file type.</p>
+        </div>
+      {% endif %}
+
+      <div class="preview-actions">
+        <form method="post" action="{{ url_for('restore_file_route', filename=file.filename) }}" onsubmit="return confirm('Restore this file?');">
+          <button class="primary-button" type="submit">RESTORE</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

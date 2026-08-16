@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell page-shell-compact">
+    <header class="topbar topbar-page">
+      <div class="page-title-wrap">
+        <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <h1>Activity History</h1>
+      </div>
+    </header>
+
+    {% if flash_message %}
+    <div class="flash {{ flash_kind }}">{{ flash_message }}</div>
+    {% endif %}
+
+    <main class="page-panel card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Operation</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if history %}
+              {% for item in history %}
+              <tr>
+                <td>{{ item.filename }}</td>
+                <td>{{ item.operation }}</td>
+                <td>{{ item.timestamp }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="3" class="empty-state">No activity recorded yet.</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

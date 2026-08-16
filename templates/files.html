@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell page-shell-compact">
+    <header class="topbar topbar-page">
+      <div class="page-title-wrap">
+        <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <h1>Files</h1>
+      </div>
+    </header>
+
+    {% if flash_message %}
+    <div class="flash {{ flash_kind }}">{{ flash_message }}</div>
+    {% endif %}
+
+    <main class="page-panel card">
+      <div class="toolbar files-toolbar">
+        <form class="search-form" method="get" action="{{ url_for('files_page') }}">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6"></circle>
+              <path d="M16 16l4 4"></path>
+            </svg>
+            <input type="text" name="q" value="{{ search }}" placeholder="Search files..." aria-label="Search files by name">
+          </div>
+
+          <div class="filter-menu">
+            <button type="button" class="filter-button" id="filter-button" aria-expanded="false">
+              Filter <span class="filter-caret">▼</span>
+            </button>
+            <div class="filter-dropdown" id="filter-dropdown">
+              <a href="{{ url_for('files_page', q=search, sort='date_newest') }}">Date — Newest to Oldest</a>
+              <a href="{{ url_for('files_page', q=search, sort='date_oldest') }}">Date — Oldest to Newest</a>
+              <a href="{{ url_for('files_page', q=search, sort='size_largest') }}">Size — Largest to Smallest</a>
+              <a href="{{ url_for('files_page', q=search, sort='size_smallest') }}">Size — Smallest to Largest</a>
+              <a href="{{ url_for('files_page', q=search, sort='name_az') }}">Name — A to Z</a>
+              <a href="{{ url_for('files_page', q=search, sort='name_za') }}">Name — Z to A</a>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Size</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if backups %}
+              {% for file in backups %}
+              <tr>
+                <td><a class="file-link" href="{{ url_for('preview_file', filename=file.filename) }}">{{ file.filename }}</a></td>
+                <td>{{ file.size }}</td>
+                <td class="actions-cell">
+                  <form method="post" action="{{ url_for('restore_file_route', filename=file.filename) }}" onsubmit="return confirm('Restore this file?');">
+                    <button class="row-action" type="submit">Restore</button>
+                  </form>
+                  <form method="post" action="{{ url_for('delete_file_route', filename=file.filename) }}" onsubmit="return confirm('Delete this backup?');">
+                    <button class="row-action danger" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="3" class="empty-state">No backups found.</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
